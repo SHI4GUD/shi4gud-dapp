@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { useAccount, useWriteContract, useWaitForTransactionReceipt } from 'wagmi';
 import { type Address, type BaseError, parseUnits } from 'viem';
+import { Heart } from 'lucide-react';
+import { ACTION_BUTTON_CLASS } from '../../common/actionButtonClass';
 import { childContractABI } from '../../../config/contracts';
 import { getChainName } from '../../../config/chains';
 import { calculateUsdValue } from '../../../utils/conversionHelpers';
@@ -179,8 +181,9 @@ const DonateSection: React.FC<DonateSectionProps> = ({
           <button 
             onClick={handleDonate} 
             disabled={isDonating || !validateAmount(donateAmount) || !isConnected} 
-            className="px-3 py-3 bg-linear-to-r from-pink-500 to-orange-500 text-white rounded-xl hover:opacity-90 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer w-[110px]"
+            className={ACTION_BUTTON_CLASS}
           >
+            <Heart size={16} className="shrink-0" />
             {isDonating ? 'Donating...' : 'Donate'}
           </button>
         </div>

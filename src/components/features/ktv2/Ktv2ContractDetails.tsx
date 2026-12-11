@@ -79,7 +79,8 @@ const Ktv2ContractDetails: React.FC<Ktv2ContractDetailsProps> = ({
   }
 
   return (
-    <div>
+    // grow + mt-auto below: when this panel is stretched to the actions card's height, pin "More details" to the bottom
+    <div className="flex flex-col grow">
       {/* Metrics Grid */}
       <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-8 sm:gap-y-8 lg:gap-y-4 lg:gap-x-6 text-white">
         {/* Jackpot */}
@@ -181,7 +182,7 @@ const Ktv2ContractDetails: React.FC<Ktv2ContractDetailsProps> = ({
       </div>
 
       {detailsLink && (
-        <div className="mt-5 flex justify-center">
+        <div className="mt-auto pt-5 flex justify-center">
           <a
             href={detailsLink}
             target="_blank"

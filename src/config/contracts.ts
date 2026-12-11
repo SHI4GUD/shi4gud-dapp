@@ -66,6 +66,11 @@ export const DEFAULT_COMING_SOON_BANK: { [chainId: number]: string | undefined }
   [base.id]: 'BRETT',
 };
 
+// Burn Bank Vault, currently Ethereum mainnet only
+export const BURN_BANK_VAULT_CONTRACTS: { [chainId: number]: `0x${string}` | undefined } = {
+  [mainnet.id]: '0x620e134BCc35eE6ECF999DadD296464Bb8CE096c',
+};
+
 // Chainlink price feeds per chains
 export const CHAINLINK_NATIVE_TOKEN_PRICE_FEEDS: PriceFeedAddresses = {
   [mainnet.id]: '0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419',

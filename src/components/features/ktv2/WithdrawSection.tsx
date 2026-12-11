@@ -2,6 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import toast from 'react-hot-toast';
 import { useAccount, useWriteContract, useWaitForTransactionReceipt } from 'wagmi';
 import { type Address, type BaseError, parseUnits, formatUnits } from 'viem';
+import { RotateCw } from 'lucide-react';
+import { ACTION_BUTTON_CLASS } from '../../common/actionButtonClass';
 import { childContractABI } from '../../../config/contracts';
 import { getChainName } from '../../../config/chains';
 import { calculateTokenUsdValue } from '../../../utils/conversionHelpers';
@@ -221,8 +223,10 @@ const WithdrawSection: React.FC<WithdrawSectionProps> = ({
           <button 
             onClick={handleWithdraw} 
             disabled={isButtonDisabled} 
-            className="px-3 py-3 bg-linear-to-r from-pink-500 to-orange-500 text-white rounded-xl hover:opacity-90 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer w-[110px]"
+            className={ACTION_BUTTON_CLASS}
           >
+            {/* On phones "Withdrawing..." needs the icon's room. */}
+            <RotateCw size={16} className={`shrink-0 ${isWithdrawing ? 'max-sm:hidden' : ''}`} />
             {isWithdrawing ? 'Withdrawing...' : 'Withdraw'}
           </button>
         </div>

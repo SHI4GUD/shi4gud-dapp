@@ -16,6 +16,7 @@ import BalancesDisplay from './BalancesDisplay';
 import StakeSection from './StakeSection';
 import WithdrawSection from './WithdrawSection';
 import DonateSection from './DonateSection';
+import VaultSection from '../vault/VaultSection';
 
 // Interfaces
 export interface LatestRoundDataOutput {
@@ -172,6 +173,16 @@ const Ktv2Actions: React.FC<Ktv2ActionsProps> = ({
 
             {/* Donate Section */}
             <DonateSection
+                ktv2ContractAddress={ktv2ContractAddress}
+                targetChainId={targetChainId}
+                nativeCurrencySymbol={nativeCurrencySymbol}
+                userNativeBalance={nativeBalanceData?.value}
+                nativeDecimals={nativeBalanceData?.decimals}
+                isConnected={isConnected}
+                refetchNativeBalance={refetchNativeBalance}
+            />
+
+            <VaultSection
                 ktv2ContractAddress={ktv2ContractAddress}
                 targetChainId={targetChainId}
                 nativeCurrencySymbol={nativeCurrencySymbol}

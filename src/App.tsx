@@ -6,6 +6,7 @@ import { ViewingChainProvider } from './contexts/ViewingChainContext';
 
 const HomePage = React.lazy(() => import('./pages/HomePage'));
 const VerifyPage = React.lazy(() => import('./pages/VerifyPage'));
+const VaultsPage = React.lazy(() => import('./pages/VaultsPage'));
 const NotFoundPage = React.lazy(() => import('./pages/NotFoundPage'));
 
 const App: React.FC = () => {
@@ -16,6 +17,7 @@ const App: React.FC = () => {
           <Route element={<Layout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/verify" element={<VerifyPage />} />
+            <Route path="/vaults" element={<VaultsPage />} />
           </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

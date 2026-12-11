@@ -2,6 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import toast from 'react-hot-toast';
 import { useAccount, useWriteContract, useWaitForTransactionReceipt } from 'wagmi';
 import { type Address, type BaseError, parseUnits, formatUnits } from 'viem';
+import { Database } from 'lucide-react';
+import { ACTION_BUTTON_CLASS } from '../../common/actionButtonClass';
 import { childContractABI, erc20ABI } from '../../../config/contracts';
 import { getChainName } from '../../../config/chains';
 import { calculateTokenUsdValue } from '../../../utils/conversionHelpers';
@@ -294,7 +296,7 @@ const StakeSection: React.FC<StakeSectionProps> = ({
             <button
               onClick={handleApprove}
               disabled={STAKE_DISABLED || isApproving || isStaking || !erc20TokenAddress || !isConnected || !validateAmount(stakeAmount)}
-              className="flex-1 px-2 md:px-3 py-4 md:py-3 bg-linear-to-r from-sky-400 via-blue-500 to-indigo-600 hover:from-sky-500 hover:via-blue-600 hover:to-indigo-700 text-white font-medium rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer w-[20px] md:w-[110px] text-xs md:text-base"
+              className="flex-1 px-2 md:px-3 h-[46px] bg-linear-to-r from-sky-400 via-blue-500 to-indigo-600 hover:from-sky-500 hover:via-blue-600 hover:to-indigo-700 text-white font-medium rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer w-[20px] md:w-[110px] text-xs md:text-base"
             >
               {isApproving ? 'Approving...' : `Approve`}
             </button>
@@ -302,8 +304,9 @@ const StakeSection: React.FC<StakeSectionProps> = ({
           <button
             onClick={handleStake}
             disabled={STAKE_DISABLED || isApproving || isStaking || needsApproval || !validateAmount(stakeAmount) || !erc20TokenAddress || !isConnected}
-            className="flex-1 px-3 py-3 bg-linear-to-r from-pink-500 to-orange-500 text-white rounded-xl hover:opacity-90 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer w-[110px]"
+            className={`flex-1 ${ACTION_BUTTON_CLASS}`}
           >
+            <Database size={16} className="shrink-0" />
             {isStaking ? 'Staking...' : 'Stake'}
           </button>
         </div>
