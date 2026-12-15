@@ -3,6 +3,7 @@ import Ktv2Dashboard from '../components/features/ktv2/Ktv2Dashboard';
 import GudFundSection from '../components/features/gudfund/GudFundSection';
 import BankIcon from '../components/common/BankIcon';
 import LaunchCountdown from '../components/common/LaunchCountdown';
+import RewardsPausedNotice from '../components/common/RewardsPausedNotice';
 
 const HomePage: React.FC = () => {
   const [currentTokenSymbol, setCurrentTokenSymbol] = useState<string | null>('Shina');
@@ -23,6 +24,9 @@ const HomePage: React.FC = () => {
         <BankIcon className="text-pink-500 md:w-16 md:h-16 w-12 h-12" />
         <h1 className="bg-linear-to-r from-pink-500 to-orange-500 bg-clip-text text-transparent font-bold text-3xl md:text-4xl">{currentTokenSymbol || ''} Burn Bank</h1>
       </div>
+
+      {/* Temporary: remove this line when reward distributions resume. */}
+      <RewardsPausedNotice />
 
       <Ktv2Dashboard onSymbolLoaded={handleSymbolLoaded} />
       
