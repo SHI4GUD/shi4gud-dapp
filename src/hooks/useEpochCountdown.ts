@@ -19,7 +19,9 @@ export const useEpochCountdown = ({
   isLoadingEpochData,
 }: UseEpochCountdownProps) => {
   const { data: currentBlockNumber, isLoading: isLoadingCurrentBlockNumber } = useBlockNumber({
-    watch: true,
+    // The countdown below ticks every second on its own, so re-syncing with the chain once a
+    // minute is enough (the default is every 4 seconds, which costs ~15x more RPC requests)
+    watch: { enabled: true, pollingInterval: 60_000 },
     chainId: targetChainId,
     query: { enabled: isChainSupported && !!targetChainId && !isLoadingEpochData && epochInterval !== undefined && startBlock !== undefined },
   });
